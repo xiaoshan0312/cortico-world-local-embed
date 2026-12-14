@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "embed_status",
+      "description": "看本地向量服务在不在：模型目录、端口通不通、向量维度。",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "tags": [
+        "read"
+      ],
+      "summary": {
+        "zh": "本地向量服务状态",
+        "en": "Local embedding service status"
+      }
+    }
+  ],
+  "events": []
+}

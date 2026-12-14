@@ -1,0 +1,37 @@
+{
+  "name": "cortico-world-local-embed",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cortico World 扩展：本地向量服务（ONNX + bge-small-zh-v1.5，纯 CPU）。给记忆系统提供 OpenAI 兼容的 /v1/embeddings 端点，不联网、不要 API key。",
+  "license": "MIT",
+  "keywords": [
+    "cortico-world",
+    "cortico",
+    "embedding",
+    "vector-search",
+    "onnx",
+    "bge"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./src/index.ts",
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "describe": "describe.json"
+  },
+  "files": [
+    "src",
+    "describe.json",
+    "README.md"
+  ],
+  "scripts": {
+    "download-model": "node src/download-model.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
