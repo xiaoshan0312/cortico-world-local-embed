@@ -1,5 +1,9 @@
 # cortico-world-local-embed
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+仓库：<https://github.com/xiaoshan0312/cortico-world-local-embed> · [English](./README.en.md)
+
 Cortico World 扩展：给「记忆系统」扩展接一个**本地**的向量服务。
 
 装完以后，`mem_memory(action=recall)` 的语义检索不用联网、不要 API key，
@@ -54,6 +58,20 @@ Cortico World 扩展：给「记忆系统」扩展接一个**本地**的向量�
 - 进程是跟着 World 起的，World 一停 / 宿主一关它就没了（也可以自己常驻）。
 - 失败不影响记忆：记忆扩展那边调不通会自动退回 BM25 关键词检索。
 - 内存：服务本身大约 200–600 MB（Python + onnxruntime）。
+
+## 试一下（服务起来以后）
+
+```bash
+curl http://127.0.0.1:8766/health
+# {"ok": true, "model": "...", "dim": 512}
+
+curl -X POST http://127.0.0.1:8766/v1/embeddings \
+  -H "Content-Type: application/json" \
+  -d '{"input": ["今天天气不错", "明天要下雨"]}'
+# {"object": "list", "model": "bge-small-zh-v1.5-onnx", "data": [{"embedding": [...512 个数]}], ...}
+```
+
+也可以拿 `embed_status` 工具看一眼，不用敲 curl。
 
 ## License
 
